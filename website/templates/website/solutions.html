@@ -34,7 +34,7 @@
           <span class="solution-group-count">{{ category.solution_count }} solution{{ category.solution_count|pluralize }}</span>
         </div>
         <div class="solution-group-copy">
-          <span class="eyebrow">0{{ forloop.counter }} · {{ category.name }}</span>
+          <span class="eyebrow">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }} · {{ category.name }}</span>
           <h2>{{ category.tagline }}</h2>
           <p>{{ category.description }}</p>
         </div>
