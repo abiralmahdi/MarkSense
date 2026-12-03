@@ -1,0 +1,119 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff sign in Â· MarkSense</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/staff.css' %}">
+</head>
+<body class="staff-auth-body">
+  <div class="login-shell">
+    <section class="login-visual">
+      <div class="login-visual-grid" aria-hidden="true"></div>
+      <div class="login-visual-orb login-visual-orb-a" aria-hidden="true"></div>
+      <div class="login-visual-orb login-visual-orb-b" aria-hidden="true"></div>
+
+      <div class="login-visual-top">
+        {% include "includes/logo.html" with light=True %}
+        <span class="staff-brand-tag">Content Studio</span>
+      </div>
+
+      <div class="login-visual-copy">
+        <span class="login-kicker"><span class="status-dot" aria-hidden="true"></span>Staff workspace</span>
+        <h1>Shape how the world sees MarkSense.</h1>
+        <p>Update solutions, publish field notes, change imagery and keep every page current â€” without touching a line of code.</p>
+        <ul class="login-features">
+          <li><span><i class="bi bi-check2" aria-hidden="true"></i></span>Edit every headline, image and service</li>
+          <li><span><i class="bi bi-check2" aria-hidden="true"></i></span>Manage enquiries and newsletter subscribers</li>
+          <li><span><i class="bi bi-check2" aria-hidden="true"></i></span>Changes go live the moment you save</li>
+        </ul>
+      </div>
+
+      <div class="login-visual-foot">
+        <div class="login-stats">
+          <div><strong>18+</strong><span>Solutions</span></div>
+          <div><strong>6</strong><span>Industries</span></div>
+          <div><strong>24/7</strong><span>Operations</span></div>
+        </div>
+        <div class="login-quote">
+          <i class="bi bi-quote" aria-hidden="true"></i>
+          <p>The best monitoring system is the one your operators actually trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="login-mobile-brand">
+          {% include "includes/logo.html" %}
+        </div>
+        <span class="staff-kicker">Staff access</span>
+        <h2>Welcome back.</h2>
+        <p class="login-sub">Sign in to manage the MarkSense website.</p>
+
+        {% if form.non_field_errors %}
+        <div class="login-alert" role="alert">
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+          <div>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+        </div>
+        {% endif %}
+
+        <form method="post" class="login-form" novalidate>
+          {% csrf_token %}
+          {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+
+          <div class="login-field">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            <div class="login-input-wrap">
+              <i class="bi bi-person" aria-hidden="true"></i>
+              {{ form.username }}
+            </div>
+            {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+
+          <div class="login-field">
+            <div class="login-label-row">
+              <label for="{{ form.password.id_for_label }}">Password</label>
+              <span class="login-hint">Staff credentials</span>
+            </div>
+            <div class="login-input-wrap">
+              <i class="bi bi-lock" aria-hidden="true"></i>
+              {{ form.password }}
+              <button type="button" class="password-toggle" data-password-toggle aria-label="Show password">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-brand btn-lg login-submit">
+            Sign in to Content Studio
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="login-security">
+          <i class="bi bi-shield-lock" aria-hidden="true"></i>
+          <p>This area is restricted to MarkSense staff. Access attempts are logged.</p>
+        </div>
+
+        <a href="{% url 'website:home' %}" class="login-back">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>Back to the website
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/staff.js' %}"></script>
+</body>
+</html>

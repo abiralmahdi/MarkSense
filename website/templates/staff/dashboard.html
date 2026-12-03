@@ -1,0 +1,236 @@
+{% extends "staff/base_staff.html" %}
+{% load static %}
+
+{% block title %}Overview{% endblock %}
+{% block topbar_kicker %}Workspace{% endblock %}
+{% block topbar_title %}Overview{% endblock %}
+
+{% block staff_content %}
+<section class="staff-welcome">
+  <div class="staff-welcome-copy">
+    <span class="staff-kicker"><span class="status-dot" aria-hidden="true"></span>{% now "l, j F Y" %}</span>
+    <h1>Good to see you, {{ user.first_name|default:user.username }}.</h1>
+    <p>Here is what is happening across the MarkSense website. Everything you change in the Content Studio goes live immediately.</p>
+  </div>
+  <div class="staff-welcome-actions">
+    <a href="{% url 'website:contact' %}" target="_blank" rel="noopener" class="btn btn-outline-brand">
+      <i class="bi bi-eye" aria-hidden="true"></i> Preview contact page
+    </a>
+    <a href="{% url 'admin:website_solution_add' %}" class="btn btn-brand">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Add a solution
+    </a>
+  </div>
+</section>
+
+<div class="row g-4 staff-stat-row">
+  <div class="col-sm-6 col-xl-3">
+    <a href="{% url 'admin:website_contactmessage_changelist' %}" class="staff-stat-card">
+      <span class="staff-stat-icon staff-stat-icon-blue"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+      <span class="staff-stat-label">Unread enquiries</span>
+      <span class="staff-stat-value">{{ unread_count }}</span>
+      <span class="staff-stat-note">{{ total_messages }} message{{ total_messages|pluralize }} in total</span>
+      <span class="staff-stat-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <a href="{% url 'admin:website_solution_changelist' %}" class="staff-stat-card">
+      <span class="staff-stat-icon staff-stat-icon-indigo"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+      <span class="staff-stat-label">Published solutions</span>
+      <span class="staff-stat-value">{{ solution_count }}</span>
+      <span class="staff-stat-note">Across {{ category_count }} practice areas</span>
+      <span class="staff-stat-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <a href="{% url 'admin:website_newslettersubscriber_changelist' %}" class="staff-stat-card">
+      <span class="staff-stat-icon staff-stat-icon-teal"><i class="bi bi-envelope-heart" aria-hidden="true"></i></span>
+      <span class="staff-stat-label">Newsletter subscribers</span>
+      <span class="staff-stat-value">{{ subscriber_count }}</span>
+      <span class="staff-stat-note">Active subscribers</span>
+      <span class="staff-stat-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <a href="{% url 'admin:website_service_changelist' %}" class="staff-stat-card">
+      <span class="staff-stat-icon staff-stat-icon-amber"><i class="bi bi-gear-wide-connected" aria-hidden="true"></i></span>
+      <span class="staff-stat-label">Service offerings</span>
+      <span class="staff-stat-value">{{ service_count }}</span>
+      <span class="staff-stat-note">Shown on the services page</span>
+      <span class="staff-stat-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-xl-8">
+    <section class="staff-panel">
+      <div class="staff-panel-head">
+        <div>
+          <span class="staff-panel-kicker">Inbox</span>
+          <h2>Recent enquiries</h2>
+        </div>
+        <a href="{% url 'admin:website_contactmessage_changelist' %}" class="staff-panel-link">View all <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      {% if recent_messages %}
+      <div class="table-responsive">
+        <table class="table staff-table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Contact</th>
+              <th scope="col">Interest</th>
+              <th scope="col">Received</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end">Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for message in recent_messages %}
+            <tr class="{% if not message.is_read %}staff-row-unread{% endif %}">
+              <td>
+                <div class="staff-contact-cell">
+                  <span class="staff-contact-avatar">{{ message.name|slice:":1"|upper }}</span>
+                  <div>
+                    <strong>{{ message.name }}</strong>
+                    <span>{{ message.email }}</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="staff-tag">{{ message.get_interest_display }}</span></td>
+              <td>
+                <span class="staff-date">{{ message.created_at|date:"d M Y" }}</span>
+                <small class="staff-date-sub">{{ message.created_at|timesince }} ago</small>
+              </td>
+              <td>
+                {% if message.is_read %}
+                  <span class="staff-status staff-status-read">Read</span>
+                {% else %}
+                  <span class="staff-status staff-status-new"><span class="status-dot" aria-hidden="true"></span>New</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <a href="{% url 'admin:website_contactmessage_change' message.pk %}" class="staff-icon-btn" aria-label="Open enquiry from {{ message.name }}">
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="staff-empty">
+        <span><i class="bi bi-inbox" aria-hidden="true"></i></span>
+        <h3>No enquiries yet</h3>
+        <p>New messages from the contact form will appear here.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="staff-panel mt-4">
+      <div class="staff-panel-head">
+        <div>
+          <span class="staff-panel-kicker">Content</span>
+          <h2>Recently updated solutions</h2>
+        </div>
+        <a href="{% url 'admin:website_solution_changelist' %}" class="staff-panel-link">Manage solutions <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="staff-solution-list">
+        {% for solution in recent_solutions %}
+        <a href="{% url 'admin:website_solution_change' solution.pk %}" class="staff-solution-row">
+          <span class="staff-solution-thumb">
+            {% if solution.cover_image %}
+              <img src="{{ solution.cover_image.url }}" alt="" loading="lazy">
+            {% else %}
+              <i class="bi {{ solution.icon }}" aria-hidden="true"></i>
+            {% endif %}
+          </span>
+          <span class="staff-solution-copy">
+            <strong>{{ solution.name }}</strong>
+            <small>{{ solution.category.name }}</small>
+          </span>
+          <span class="staff-solution-status">{{ solution.get_status_display }}</span>
+          <span class="staff-solution-date">{{ solution.updated_at|date:"d M Y" }}</span>
+          <span class="staff-icon-btn"><i class="bi bi-pencil" aria-hidden="true"></i></span>
+        </a>
+        {% empty %}
+        <div class="staff-empty staff-empty-sm">
+          <p>No solutions have been added yet.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <div class="col-xl-4">
+    <section class="staff-panel">
+      <div class="staff-panel-head">
+        <div>
+          <span class="staff-panel-kicker">Shortcuts</span>
+          <h2>Quick actions</h2>
+        </div>
+      </div>
+      <div class="staff-quick-actions">
+        <a href="{% url 'admin:website_herosection_change' 1 %}">
+          <span class="quick-icon"><i class="bi bi-house-heart" aria-hidden="true"></i></span>
+          <span><strong>Edit homepage hero</strong><small>Headline, image and buttons</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'admin:website_sitesettings_change' 1 %}">
+          <span class="quick-icon"><i class="bi bi-sliders" aria-hidden="true"></i></span>
+          <span><strong>Brand & contact details</strong><small>Logo, email, phone, address</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'admin:website_pageheader_changelist' %}">
+          <span class="quick-icon"><i class="bi bi-layout-text-window-reverse" aria-hidden="true"></i></span>
+          <span><strong>Page headers</strong><small>Titles and banner images</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'admin:website_aboutpage_change' 1 %}">
+          <span class="quick-icon"><i class="bi bi-file-person" aria-hidden="true"></i></span>
+          <span><strong>About page story</strong><small>Mission, vision and image</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a href="{% url 'admin:website_faq_changelist' %}">
+          <span class="quick-icon"><i class="bi bi-question-circle" aria-hidden="true"></i></span>
+          <span><strong>FAQs</strong><small>Questions shown across the site</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="staff-panel mt-4">
+      <div class="staff-panel-head">
+        <div>
+          <span class="staff-panel-kicker">Health check</span>
+          <h2>Site readiness</h2>
+        </div>
+      </div>
+      <ul class="staff-readiness">
+        <li class="{% if hero.image %}is-ready{% endif %}">
+          <span class="readiness-icon">{% if hero.image %}<i class="bi bi-check2" aria-hidden="true"></i>{% else %}<i class="bi bi-exclamation" aria-hidden="true"></i>{% endif %}</span>
+          <div><strong>Homepage hero visual</strong><small>{% if hero.image %}Image uploaded{% else %}Add a hero image{% endif %}</small></div>
+        </li>
+        <li class="{% if page_header_count >= 4 %}is-ready{% endif %}">
+          <span class="readiness-icon">{% if page_header_count >= 4 %}<i class="bi bi-check2" aria-hidden="true"></i>{% else %}<i class="bi bi-exclamation" aria-hidden="true"></i>{% endif %}</span>
+          <div><strong>Page headers</strong><small>{{ page_header_count }} of 4 configured</small></div>
+        </li>
+        <li class="{% if site.email %}is-ready{% endif %}">
+          <span class="readiness-icon">{% if site.email %}<i class="bi bi-check2" aria-hidden="true"></i>{% else %}<i class="bi bi-exclamation" aria-hidden="true"></i>{% endif %}</span>
+          <div><strong>Contact email</strong><small>{% if site.email %}{{ site.email }}{% else %}Add a public email{% endif %}</small></div>
+        </li>
+        <li class="{% if social_count >= 2 %}is-ready{% endif %}">
+          <span class="readiness-icon">{% if social_count >= 2 %}<i class="bi bi-check2" aria-hidden="true"></i>{% else %}<i class="bi bi-exclamation" aria-hidden="true"></i>{% endif %}</span>
+          <div><strong>Social profiles</strong><small>{{ social_count }} link{{ social_count|pluralize }} connected</small></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="staff-help-card mt-4">
+      <span class="staff-help-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span>
+      <h2>Editing tip</h2>
+      <p>Images are automatically resized to fit the design. Use landscape photos at least 1600px wide for banners and 1200px wide for cards.</p>
+      <a href="{% url 'admin:index' %}">Open full admin <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </section>
+  </div>
+</div>
+{% endblock %}

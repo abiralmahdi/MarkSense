@@ -1,0 +1,74 @@
+{% load static %}
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-note">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Monitoring critical assets across six industries</span>
+    </div>
+    <div class="topbar-links">
+      {% if site.email %}<a href="mailto:{{ site.email }}"><i class="bi bi-envelope" aria-hidden="true"></i><span>{{ site.email }}</span></a>{% endif %}
+      {% if site.phone %}<a href="{{ site.phone_href }}" class="d-none d-md-inline-flex"><i class="bi bi-telephone" aria-hidden="true"></i><span>{{ site.phone }}</span></a>{% endif %}
+      <a href="{% url 'website:staff_login' %}" class="staff-link"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Staff portal</span></a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg site-nav" id="siteNav" aria-label="Main navigation">
+  <div class="container">
+    {% include "includes/logo.html" %}
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'website:home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'website:about' %}">About us</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'solutions' or request.resolver_match.url_name == 'solution_detail' %}active{% endif %}" href="{% url 'website:solutions' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Solutions
+          </a>
+          <div class="dropdown-menu solutions-menu">
+            <div class="solutions-menu-head">
+              <span class="menu-kicker">Our portfolio</span>
+              <span class="menu-count">{{ nav_categories|length }} practice areas</span>
+            </div>
+            {% for category in nav_categories %}
+            <a class="dropdown-item" href="{% url 'website:solutions' %}#{{ category.slug }}">
+              <span class="menu-icon"><i class="bi {{ category.icon }}" aria-hidden="true"></i></span>
+              <span>
+                <strong>{{ category.name }}</strong>
+                <small>{{ category.tagline }}</small>
+              </span>
+            </a>
+            {% empty %}
+            <a class="dropdown-item" href="{% url 'website:solutions' %}">Explore all solutions</a>
+            {% endfor %}
+            <div class="solutions-menu-foot">
+              <a href="{% url 'website:solutions' %}">View all solutions <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'website:services' %}">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'website:contact' %}">Contact</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-brand btn-sm" href="{% url 'website:contact' %}">
+          Talk to an expert
+          <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

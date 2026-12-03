@@ -1,0 +1,17 @@
+{% if faqs %}
+<div class="accordion ms-accordion" id="faqAccordion">
+  {% for faq in faqs %}
+  <div class="accordion-item reveal" style="--delay: {{ forloop.counter0 }}00ms">
+    <h3 class="accordion-header">
+      <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faqPanel{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="faqPanel{{ forloop.counter }}">
+        <span class="faq-number">{{ forloop.counter|stringformat:"02d" }}</span>
+        {{ faq.question }}
+      </button>
+    </h3>
+    <div id="faqPanel{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">{{ faq.answer|linebreaks }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Terms of use — MarkSense{% endblock %}
+
+{% block content %}
+<section class="legal-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="page-breadcrumb page-breadcrumb-dark">
+      <ol>
+        <li><a href="{% url 'website:home' %}">Home</a></li>
+        <li aria-current="page">Terms of use</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">Legal</span>
+    <h1>Terms of use</h1>
+    <p>The conditions that apply when you use the MarkSense website.</p>
+    <span class="legal-updated">Last updated: December 2026</span>
+  </div>
+</section>
+
+<section class="section legal-section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-8">
+        <div class="legal-prose">
+          <h2>1. Acceptance</h2>
+          <p>By accessing this website, you agree to these terms. If you do not agree, please do not use the site. These terms apply to the website only; separately agreed contracts govern our products and services.</p>
+
+          <h2>2. Website content</h2>
+          <p>We work to keep information accurate and current, but the content is provided for general information and may change without notice. Descriptions of solutions, capabilities and timelines are indicative and do not constitute a binding offer unless confirmed in writing.</p>
+
+          <h2>3. Intellectual property</h2>
+          <p>The MarkSense name, logo, text, graphics, software and other content on this site are owned by MarkSense or used with permission. You may view and print pages for internal reference, but you may not reproduce, distribute or create derivative works without our prior written consent.</p>
+
+          <h2>4. Acceptable use</h2>
+          <p>You agree not to use the site in a way that is unlawful, interferes with its operation, attempts unauthorised access, or transmits malicious code. We may restrict access where we reasonably believe these terms have been breached.</p>
+
+          <h2>5. Third-party links</h2>
+          <p>Links to third-party websites are provided for convenience. We do not control those sites and are not responsible for their content, availability or privacy practices.</p>
+
+          <h2>6. Limitation of liability</h2>
+          <p>To the extent permitted by law, MarkSense is not liable for any indirect, incidental or consequential loss arising from use of this website. Nothing in these terms excludes liability that cannot lawfully be excluded.</p>
+
+          <h2>7. Privacy</h2>
+          <p>Our handling of personal information is described in our <a href="{% url 'website:privacy' %}">privacy policy</a>.</p>
+
+          <h2>8. Governing law</h2>
+          <p>These terms are governed by the laws of the jurisdiction in which MarkSense is registered. Any disputes will be subject to the exclusive jurisdiction of the competent courts there.</p>
+
+          <h2>9. Contact</h2>
+          <p>Questions about these terms can be sent to <a href="mailto:{{ site.email|default:'hello@marksense.io' }}">{{ site.email|default:"hello@marksense.io" }}</a>.</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <aside class="legal-aside">
+          <span class="side-kicker">On this page</span>
+          <ul>
+            <li><a href="#top">Acceptance</a></li>
+            <li><a href="#top">Website content</a></li>
+            <li><a href="#top">Intellectual property</a></li>
+            <li><a href="#top">Limitation of liability</a></li>
+          </ul>
+          <div class="legal-help">
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            <strong>Need a contract?</strong>
+            <p>Commercial terms for products and services are agreed separately.</p>
+            <a href="{% url 'website:contact' %}">Talk to us <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+<article class="solution-card reveal">
+  <a class="solution-card-media" href="{{ solution.get_absolute_url }}" aria-label="{{ solution.name }}">
+    {% if solution.cover_image %}
+      <img src="{{ solution.cover_image.url }}" alt="{{ solution.image_alt|default:solution.name }}" loading="lazy">
+    {% else %}
+      <span class="media-fallback"><i class="bi {{ solution.icon }}" aria-hidden="true"></i></span>
+    {% endif %}
+    <span class="solution-card-shade" aria-hidden="true"></span>
+    <span class="status-pill status-{{ solution.status }}">{{ solution.get_status_display }}</span>
+    <span class="solution-card-icon"><i class="bi {{ solution.icon }}" aria-hidden="true"></i></span>
+  </a>
+  <div class="solution-card-body">
+    <span class="solution-cat">{{ solution.category.name }}</span>
+    <h3><a href="{{ solution.get_absolute_url }}">{{ solution.name }}</a></h3>
+    <p>{{ solution.summary|truncatewords:24 }}</p>
+    {% if solution.feature_list %}
+    <ul class="mini-checks">
+      {% for feature in solution.feature_list|slice:":2" %}
+      <li><i class="bi bi-check2" aria-hidden="true"></i>{{ feature }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="solution-card-foot">
+      <span>{{ solution.feature_list|length }} capabilities</span>
+      <span class="link-arrow">Explore <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </div>
+  </div>
+</article>

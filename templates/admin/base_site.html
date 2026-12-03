@@ -1,0 +1,38 @@
+﻿{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | MarkSense Content Studio{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">
+    <img src="{% static 'img/marksense-logo-light.png' %}" alt="MarkSense" class="ms-admin-logo">
+    <span class="ms-admin-word"><em>Content Studio</em></span>
+  </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+<div class="ms-admin-nav">
+  <a href="{% url 'website:staff_dashboard' %}">
+    <i class="bi bi-grid-1x2" aria-hidden="true"></i> Staff dashboard
+  </a>
+  <a href="{% url 'website:home' %}" target="_blank" rel="noopener">
+    View website <span aria-hidden="true">↗</span>
+  </a>
+</div>
+{% endblock %}

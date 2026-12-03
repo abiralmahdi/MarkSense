@@ -1,0 +1,346 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            {{ hero.eyebrow|default:"Industrial AI Â· IoT Â· Digital twins" }}
+          </span>
+          <h1 class="hero-title">
+            {{ hero.title|default:"Sense what others miss." }}
+            <span class="text-gradient">{{ hero.title_accent|default:"Protect what matters most." }}</span>
+          </h1>
+          <p class="hero-sub">
+            {{ hero.subtitle|default:"MarkSense unifies real-time monitoring, AI and digital twins to keep critical assets healthy, pipelines secure and operations always on." }}
+          </p>
+          <div class="hero-actions">
+            <a href="{{ hero.primary_cta_url|default:'/solutions/' }}" class="btn btn-brand btn-lg">
+              {{ hero.primary_cta_label|default:"Explore solutions" }}
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <a href="{{ hero.secondary_cta_url|default:'/contact/' }}" class="btn btn-quiet btn-lg">
+              <span class="btn-play-icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
+              {{ hero.secondary_cta_label|default:"Talk to an expert" }}
+            </a>
+          </div>
+          <div class="hero-proof">
+            <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Sensor-to-decision</span>
+            <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Vendor-neutral</span>
+            <span><i class="bi bi-check2-circle" aria-hidden="true"></i> 24/7 support</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-ring hero-ring-a" aria-hidden="true"></div>
+          <div class="hero-ring hero-ring-b" aria-hidden="true"></div>
+
+          <div class="hero-image-card">
+            {% if hero.image %}
+              <img src="{{ hero.image.url }}" alt="{{ hero.image_alt|default:'MarkSense operations intelligence' }}">
+            {% else %}
+              <div class="hero-image-fallback"><i class="bi bi-broadcast-pin" aria-hidden="true"></i></div>
+            {% endif %}
+            <div class="hero-image-shade" aria-hidden="true"></div>
+            <span class="hero-live-badge"><span class="status-dot" aria-hidden="true"></span> Live operations</span>
+
+            <div class="hero-dashboard">
+              <div class="dash-top">
+                <span>Asset health</span>
+                <span class="dash-live"><span class="status-dot" aria-hidden="true"></span> Streaming</span>
+              </div>
+              <div class="dash-value">{{ hero.badge_value|default:"98.2%" }}</div>
+              <div class="dash-chart" aria-hidden="true">
+                <svg viewBox="0 0 260 60" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="dash-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#35C4EF" stop-opacity=".45"/>
+                      <stop offset="100%" stop-color="#35C4EF" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 48 L22 42 L44 45 L66 33 L88 37 L110 24 L132 28 L154 18 L176 23 L198 12 L220 16 L242 7 L260 10 L260 60 L0 60 Z" fill="url(#dash-fill)"/>
+                  <path d="M0 48 L22 42 L44 45 L66 33 L88 37 L110 24 L132 28 L154 18 L176 23 L198 12 L220 16 L242 7 L260 10" fill="none" stroke="#8FDCF5" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="dash-foot">
+                <span><i class="bi bi-arrow-up-right" aria-hidden="true"></i> 1.4% this week</span>
+                <span>3,412 assets</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card-health">
+            <span class="float-icon float-icon-blue"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+            <div>
+              <small>Predicted failure</small>
+              <strong>14 days early</strong>
+            </div>
+            <span class="float-trend">âˆ’72%</span>
+          </div>
+
+          <div class="float-card float-card-alert">
+            <span class="float-icon float-icon-amber"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span>
+            <div>
+              <small>Anomaly resolved</small>
+              <strong>Pump 04 Â· Seal wear</strong>
+            </div>
+            <span class="float-check"><i class="bi bi-check2" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="float-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            AI models active
+          </div>
+
+          <div class="float-metric">
+            <span>{{ hero.secondary_badge_value|default:"24/7" }}</span>
+            <small>{{ hero.secondary_badge_label|default:"Real-time monitoring" }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Industry strip -->
+<section class="industry-strip">
+  <div class="container">
+    <p class="strip-label">Built for industries that cannot afford downtime</p>
+    <div class="industry-list">
+      {% for industry in industries %}
+      <span class="industry-item"><i class="bi {{ industry.icon }}" aria-hidden="true"></i>{{ industry.name }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Impact -->
+<section class="section stats-section">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <span class="eyebrow">Measured impact</span>
+        <h2 class="section-title">Built to make a measurable difference.</h2>
+      </div>
+      <p class="section-lead">A focused portfolio, deep field experience and a platform designed to turn operational data into outcomes your teams can act on.</p>
+    </div>
+    {% include "includes/stats.html" %}
+  </div>
+</section>
+
+<!-- Solutions -->
+<section class="section solutions-section">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2 class="section-title">One sensing platform.<br>Five critical practice areas.</h2>
+      </div>
+      <a href="{% url 'website:solutions' %}" class="btn btn-outline-brand">View all solutions <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="row g-4">
+      {% for category in categories %}
+      <div class="col-md-6 col-xl-4">
+        <a class="category-card reveal" href="{% url 'website:solutions' %}#{{ category.slug }}" style="--delay: {{ forloop.counter0 }}0ms">
+          <div class="category-media">
+            {% if category.image %}
+              <img src="{{ category.image.url }}" alt="{{ category.name }}" loading="lazy">
+            {% else %}
+              <span class="media-fallback"><i class="bi {{ category.icon }}" aria-hidden="true"></i></span>
+            {% endif %}
+            <span class="category-shade" aria-hidden="true"></span>
+            <span class="category-index">0{{ forloop.counter }}</span>
+            <span class="category-icon"><i class="bi {{ category.icon }}" aria-hidden="true"></i></span>
+          </div>
+          <div class="category-body">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.tagline }}</p>
+            <div class="category-foot">
+              <span>{{ category.solution_count }} solution{{ category.solution_count|pluralize }}</span>
+              <span class="link-arrow"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Flagship platforms -->
+<section class="section section-navy flagship-section">
+  <div class="flagship-grid-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="section-head section-head-split section-head-light">
+      <div>
+        <span class="eyebrow eyebrow-light">Flagship platforms</span>
+        <h2 class="section-title">The systems behind calmer operations.</h2>
+      </div>
+      <p class="section-lead">Purpose-built platforms that connect what you measure to what your teams should do next.</p>
+    </div>
+
+    <div class="row g-4">
+      {% for solution in featured_solutions %}
+      <div class="col-md-6 col-xl-4">
+        <article class="flagship-card reveal" style="--delay: {{ forloop.counter0 }}00ms">
+          <div class="flagship-media">
+            {% if solution.cover_image %}
+              <img src="{{ solution.cover_image.url }}" alt="{{ solution.image_alt|default:solution.name }}" loading="lazy">
+            {% else %}
+              <span class="media-fallback"><i class="bi {{ solution.icon }}" aria-hidden="true"></i></span>
+            {% endif %}
+            <span class="flagship-badge"><i class="bi {{ solution.icon }}" aria-hidden="true"></i>{{ solution.category.name }}</span>
+          </div>
+          <div class="flagship-body">
+            <h3>{{ solution.name }}</h3>
+            <p>{{ solution.tagline }}</p>
+            <ul class="mini-checks mini-checks-light">
+              {% for feature in solution.feature_list|slice:":3" %}
+              <li><i class="bi bi-check2" aria-hidden="true"></i>{{ feature }}</li>
+              {% endfor %}
+            </ul>
+            <a href="{{ solution.get_absolute_url }}" class="flagship-link">Explore {{ solution.name }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section how-section">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <span class="eyebrow">How it works</span>
+      <h2 class="section-title">From signal to decision, without the friction.</h2>
+      <p class="section-lead">We handle the hard parts â€” instrumentation, connectivity, models and workflows â€” so your team can focus on operating safely.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="steps-line" aria-hidden="true"></div>
+      {% for step in steps %}
+      <div class="step-card reveal" style="--delay: {{ forloop.counter0 }}00ms">
+        <div class="step-top">
+          <span class="step-number">0{{ forloop.counter }}</span>
+          <span class="step-icon"><i class="bi {{ step.icon }}" aria-hidden="true"></i></span>
+        </div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Why MarkSense -->
+<section class="section why-section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="why-visual">
+          <div class="why-image">
+            {% if about.story_image %}
+              <img src="{{ about.story_image.url }}" alt="{{ about.story_image_alt|default:'The MarkSense team' }}" loading="lazy">
+            {% else %}
+              <img src="{% static 'img/about-team.jpg' %}" alt="The MarkSense team" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="why-badge">
+            <span class="why-badge-value">6</span>
+            <span class="why-badge-label">industries.<br>One platform.</span>
+          </div>
+          <div class="why-panel">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <div><strong>Operations centre</strong><small>Watching 24/7</small></div>
+            <i class="bi bi-activity" aria-hidden="true"></i>
+          </div>
+          <div class="why-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="why-copy">
+          <span class="eyebrow">Why MarkSense</span>
+          <h2 class="section-title">{{ about.story_title|default:"Built where physical assets meet intelligent software." }}</h2>
+          <p class="section-lead">{{ about.mission|default:"To make every critical asset observable, predictable and protected â€” through intelligent sensing that people can trust." }}</p>
+          <div class="value-list">
+            {% for value in values %}
+            <div class="value-item reveal" style="--delay: {{ forloop.counter0 }}0ms">
+              <span class="value-icon"><i class="bi {{ value.icon }}" aria-hidden="true"></i></span>
+              <div>
+                <h3>{{ value.title }}</h3>
+                <p>{{ value.description }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <a href="{% url 'website:about' %}" class="btn btn-outline-brand mt-4">More about us <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Future solutions -->
+<section class="section future-section">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <span class="eyebrow">On the roadmap</span>
+        <h2 class="section-title">What we're building next.</h2>
+      </div>
+      <p class="section-lead">New sensing products shaped by the problems our customers bring us from the field.</p>
+    </div>
+    <div class="future-grid">
+      {% for solution in future_solutions %}
+      <a href="{{ solution.get_absolute_url }}" class="future-card reveal" style="--delay: {{ forloop.counter0 }}0ms">
+        <span class="future-icon"><i class="bi {{ solution.icon }}" aria-hidden="true"></i></span>
+        <span class="future-status">{{ solution.get_status_display }}</span>
+        <h3>{{ solution.name }}</h3>
+        <p>{{ solution.tagline }}</p>
+        <span class="future-link">Preview <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-5">
+        <div class="faq-intro">
+          <span class="eyebrow">Questions, answered</span>
+          <h2 class="section-title">The details that matter before you start.</h2>
+          <p class="section-lead">Straight answers on timelines, integration, remote sites and data ownership. If your question is not here, our team is one message away.</p>
+          <div class="faq-contact-card">
+            <span class="faq-contact-icon"><i class="bi bi-chat-square-text" aria-hidden="true"></i></span>
+            <div>
+              <strong>Still deciding?</strong>
+              <p>Talk it through with an engineer, not a sales script.</p>
+              <a href="{% url 'website:contact' %}">Start a conversation <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        {% include "includes/faq.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "includes/cta.html" %}
+{% endblock %}

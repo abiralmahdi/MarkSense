@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% include "includes/page_hero.html" %}
+
+<!-- Intro -->
+<section class="section services-intro-section">
+  <div class="container">
+    <div class="solutions-intro">
+      <div>
+        <span class="eyebrow">Services</span>
+        <h2 class="section-title">We do the work that makes the technology useful.</h2>
+      </div>
+      <p class="section-lead">Sensors, models and dashboards only matter if they change a decision. Our services cover the full path from first assessment to daily operations — with one accountable team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section services-section">
+  <div class="container">
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-6 col-xl-4">
+        <article class="service-card reveal" style="--delay: {{ forloop.counter0 }}0ms">
+          <div class="service-top">
+            <span class="service-icon"><i class="bi {{ service.icon }}" aria-hidden="true"></i></span>
+            <span class="service-number">0{{ forloop.counter }}</span>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.summary }}</p>
+          {% if service.feature_list %}
+          <ul class="service-list">
+            {% for feature in service.feature_list %}
+            <li><i class="bi bi-check2" aria-hidden="true"></i>{{ feature }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section process-section">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <span class="eyebrow">The engagement</span>
+        <h2 class="section-title">A clear path from problem to production.</h2>
+      </div>
+      <p class="section-lead">No mystery phases. We agree the outcome, prove it on a representative asset, then scale with the evidence behind us.</p>
+    </div>
+    <div class="process-grid">
+      {% for step in steps %}
+      <div class="process-step reveal" style="--delay: {{ forloop.counter0 }}0ms">
+        <span class="process-number">0{{ forloop.counter }}</span>
+        <span class="process-icon"><i class="bi {{ step.icon }}" aria-hidden="true"></i></span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Engagement models -->
+<section class="section engagement-section">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <span class="eyebrow">Ways to engage</span>
+      <h2 class="section-title">Start where the value is clearest.</h2>
+      <p class="section-lead">Every operation is at a different stage. Choose the entry point that fits your risk, budget and appetite for change.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="engagement-card reveal">
+          <span class="engagement-tag">Fastest path</span>
+          <h3>Proof of value</h3>
+          <p>A bounded pilot on a representative asset or site, with success measures agreed before we start.</p>
+          <ul class="mini-checks">
+            <li><i class="bi bi-check2" aria-hidden="true"></i>4–8 week deployment</li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i>Defined success criteria</li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i>Scale-up roadmap included</li>
+          </ul>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="engagement-card engagement-card-featured reveal" style="--delay: 100ms">
+          <span class="engagement-tag">Most common</span>
+          <h3>Full deployment</h3>
+          <p>Assessment, design, installation, integration and commissioning across your priority sites and assets.</p>
+          <ul class="mini-checks">
+            <li><i class="bi bi-check2" aria-hidden="true"></i>End-to-end delivery</li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i>Integration with existing systems</li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i>Training and handover</li>
+          </ul>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="engagement-card reveal" style="--delay: 200ms">
+          <span class="engagement-tag">Long-term</span>
+          <h3>Managed service</h3>
+          <p>We operate the monitoring layer, triage alerts and keep the models and dashboards current for you.</p>
+          <ul class="mini-checks">
+            <li><i class="bi bi-check2" aria-hidden="true"></i>24/7 monitoring</li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i>Service-level agreements</li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i>Continuous improvement</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us + FAQ -->
+<section class="section services-why-section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-5">
+        <span class="eyebrow">Why teams choose us</span>
+        <h2 class="section-title">Engineering depth, without the black box.</h2>
+        <p class="section-lead">We are as comfortable on a pipeline right-of-way as we are in a data pipeline. That mix is why our systems survive the field.</p>
+        <div class="value-stack">
+          {% for value in values %}
+          <div class="value-item">
+            <span class="value-icon"><i class="bi {{ value.icon }}" aria-hidden="true"></i></span>
+            <div>
+              <h3>{{ value.title }}</h3>
+              <p>{{ value.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="services-faq">
+          <span class="eyebrow">Common questions</span>
+          <h2 class="section-title h3">Before we start.</h2>
+          {% include "includes/faq.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "includes/cta.html" %}
+{% endblock %}

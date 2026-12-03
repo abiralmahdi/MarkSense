@@ -1,0 +1,70 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="footer-orb footer-orb-a" aria-hidden="true"></div>
+  <div class="footer-orb footer-orb-b" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row gy-5 footer-main">
+      <div class="col-lg-4 col-xl-4">
+        {% include "includes/logo.html" with light=True %}
+        <p class="footer-about">{{ site.footer_about|default:"MarkSense builds intelligent monitoring, predictive maintenance and security platforms for the energy, infrastructure, pipeline and telecom industries." }}</p>
+        <div class="footer-socials">
+          {% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>{% endif %}
+          {% if site.x_url %}<a href="{{ site.x_url }}" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>{% endif %}
+          {% if site.youtube_url %}<a href="{{ site.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>{% endif %}
+          {% if site.facebook_url %}<a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>{% endif %}
+          {% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>{% endif %}
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-heading">Solutions</h2>
+        <ul class="footer-links">
+          {% for category in nav_categories %}
+          <li><a href="{% url 'website:solutions' %}#{{ category.slug }}">{{ category.name }}</a></li>
+          {% empty %}
+          <li><a href="{% url 'website:solutions' %}">All solutions</a></li>
+          {% endfor %}
+          <li><a href="{% url 'website:solutions' %}">View all</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-heading">Company</h2>
+        <ul class="footer-links">
+          <li><a href="{% url 'website:about' %}">About us</a></li>
+          <li><a href="{% url 'website:services' %}">Services</a></li>
+          <li><a href="{% url 'website:contact' %}">Contact</a></li>
+          <li><a href="{% url 'website:staff_login' %}">Staff portal</a></li>
+          <li><a href="{% url 'website:privacy' %}">Privacy policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h2 class="footer-heading">Stay in the loop</h2>
+        <p class="footer-newsletter-text">{{ site.newsletter_text|default:"Monthly field notes on industrial AI, asset integrity and security." }}</p>
+        <form class="newsletter-form" action="{% url 'website:newsletter_subscribe' %}" method="post">
+          {% csrf_token %}
+          <label class="visually-hidden" for="footer-newsletter-email">Email address</label>
+          <div class="newsletter-input-group">
+            <input id="footer-newsletter-email" type="email" name="email" class="form-control" placeholder="Work email address" required autocomplete="email">
+            <button type="submit" aria-label="Subscribe"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </form>
+        <div class="footer-contact">
+          {% if site.email %}<a href="mailto:{{ site.email }}"><i class="bi bi-envelope" aria-hidden="true"></i>{{ site.email }}</a>{% endif %}
+          {% if site.phone %}<a href="{{ site.phone_href }}"><i class="bi bi-telephone" aria-hidden="true"></i>{{ site.phone }}</a>{% endif %}
+          <span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ site.address|default:"Islamabad, Pakistan" }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{{ site.copyright_text|default:"© 2026 MarkSense. All rights reserved." }}</p>
+      <div class="footer-bottom-links">
+        <a href="{% url 'website:privacy' %}">Privacy</a>
+        <a href="{% url 'website:terms' %}">Terms</a>
+        <span class="footer-status"><span class="status-dot" aria-hidden="true"></span>All systems operational</span>
+      </div>
+    </div>
+  </div>
+</footer>

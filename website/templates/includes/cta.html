@@ -1,0 +1,25 @@
+{% load static %}
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-card reveal">
+      <div class="cta-grid" aria-hidden="true"></div>
+      <div class="cta-orb" aria-hidden="true"></div>
+      <div class="cta-copy">
+        <span class="eyebrow eyebrow-light">{{ site.cta_eyebrow|default:"Let's build something resilient" }}</span>
+        <h2>{{ site.cta_title|default:"Ready to see your operations in a new light?" }}</h2>
+        <p>{{ site.cta_text|default:"Talk to our specialists about your assets, sites and goals. We will map the right sensing, analytics and protection strategy for you." }}</p>
+      </div>
+      <div class="cta-actions">
+        <a href="{% url 'website:contact' %}" class="btn btn-light btn-lg">
+          {{ site.cta_label|default:"Book a consultation" }}
+          <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        {% if site.email %}
+        <a href="mailto:{{ site.email }}" class="cta-email">
+          <i class="bi bi-envelope" aria-hidden="true"></i>{{ site.email }}
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Detail hero -->
+<section class="detail-hero">
+  <div class="detail-grid-bg" aria-hidden="true"></div>
+  <div class="detail-orb" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <nav aria-label="breadcrumb" class="page-breadcrumb">
+      <ol>
+        <li><a href="{% url 'website:home' %}">Home</a></li>
+        <li><a href="{% url 'website:solutions' %}">Solutions</a></li>
+        <li><a href="{% url 'website:solutions' %}#{{ solution.category.slug }}">{{ solution.category.name }}</a></li>
+        <li aria-current="page">{{ solution.name }}</li>
+      </ol>
+    </nav>
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="detail-copy">
+          <span class="detail-category"><i class="bi {{ solution.category.icon }}" aria-hidden="true"></i>{{ solution.category.name }}</span>
+          <h1>{{ solution.name }}</h1>
+          <p class="detail-tagline">{{ solution.tagline }}</p>
+          <p class="detail-summary">{{ solution.summary }}</p>
+          <div class="detail-actions">
+            <a href="{% url 'website:contact' %}" class="btn btn-light btn-lg">Talk to an expert <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <a href="{% url 'website:solutions' %}" class="btn btn-ghost-light btn-lg">All solutions</a>
+          </div>
+          <div class="detail-meta">
+            <span><i class="bi bi-broadcast" aria-hidden="true"></i>{{ solution.get_status_display }}</span>
+            <span><i class="bi bi-check2-square" aria-hidden="true"></i>{{ solution.feature_list|length }} capabilities</span>
+            <span><i class="bi bi-shield-check" aria-hidden="true"></i>Field-proven design</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="detail-visual">
+          <div class="detail-image">
+            {% if solution.cover_image %}
+              <img src="{{ solution.cover_image.url }}" alt="{{ solution.image_alt|default:solution.name }}" loading="lazy">
+            {% else %}
+              <span class="media-fallback"><i class="bi {{ solution.icon }}" aria-hidden="true"></i></span>
+            {% endif %}
+            <span class="detail-image-shade" aria-hidden="true"></span>
+          </div>
+          <div class="detail-icon-card">
+            <span><i class="bi {{ solution.icon }}" aria-hidden="true"></i></span>
+            <div><small>MarkSense platform</small><strong>{{ solution.name }}</strong></div>
+          </div>
+          <div class="detail-status-card">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div><small>Status</small><strong>{{ solution.get_status_display }}</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="section detail-overview">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-7">
+        <span class="eyebrow">Overview</span>
+        <h2 class="section-title">What {{ solution.name }} gives your team.</h2>
+        <div class="detail-body">
+          {% for paragraph in solution.paragraphs %}
+          <p>{{ paragraph }}</p>
+          {% empty %}
+          <p>{{ solution.summary }}</p>
+          {% endfor %}
+        </div>
+
+        {% if solution.feature_list %}
+        <div class="capability-block">
+          <h3>Core capabilities</h3>
+          <ul class="capability-grid">
+            {% for feature in solution.feature_list %}
+            <li><span><i class="bi bi-check2" aria-hidden="true"></i></span>{{ feature }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="col-lg-5">
+        <aside class="detail-sidebar">
+          <div class="detail-side-card">
+            <span class="side-kicker">At a glance</span>
+            <dl class="side-list">
+              <div><dt>Practice area</dt><dd>{{ solution.category.name }}</dd></div>
+              <div><dt>Status</dt><dd><span class="status-pill status-{{ solution.status }}">{{ solution.get_status_display }}</span></dd></div>
+              <div><dt>Capabilities</dt><dd>{{ solution.feature_list|length }}</dd></div>
+              <div><dt>Delivery</dt><dd>On-premise, private cloud or managed</dd></div>
+            </dl>
+            <a href="{% url 'website:contact' %}" class="btn btn-brand w-100">Request a briefing <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <p class="side-note"><i class="bi bi-clock" aria-hidden="true"></i>Typical response within one business day.</p>
+          </div>
+
+          {% if solution.outcome_list %}
+          <div class="outcome-card">
+            <span class="side-kicker">Outcomes</span>
+            <ul>
+              {% for outcome in solution.outcome_list %}
+              <li><i class="bi bi-arrow-up-right" aria-hidden="true"></i>{{ outcome }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          <div class="sidebar-help">
+            <span class="sidebar-help-icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
+            <div>
+              <strong>Not sure if this fits?</strong>
+              <p>Our engineers will help you scope the right approach.</p>
+              <a href="{% url 'website:contact' %}">Ask an engineer <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related -->
+{% if related %}
+<section class="section related-section">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <span class="eyebrow">Related solutions</span>
+        <h2 class="section-title">Often deployed together.</h2>
+      </div>
+      <a href="{% url 'website:solutions' %}#{{ solution.category.slug }}" class="btn btn-outline-brand">More in {{ solution.category.name }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for item in related %}
+      <div class="col-md-6 col-lg-4">
+        {% include "includes/solution_card.html" with solution=item %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "includes/cta.html" %}
+{% endblock %}

@@ -1,0 +1,15 @@
+<section class="page-hero{% if page.image %} page-hero-image{% endif %}"{% if page.image %} style="--page-image: url('{{ page.image.url }}')"{% endif %}>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="page-hero-orb" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <nav aria-label="breadcrumb" class="page-breadcrumb">
+      <ol>
+        <li><a href="{% url 'website:home' %}">Home</a></li>
+        <li aria-current="page">{{ page.get_key_display|default:"Page" }}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow eyebrow-light">{{ page.eyebrow|default:"MarkSense" }}</span>
+    <h1>{{ page.title|default:"Intelligence for critical operations." }}</h1>
+    <p>{{ page.subtitle|default:"" }}</p>
+  </div>
+</section>

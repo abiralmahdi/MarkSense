@@ -1,0 +1,10 @@
+{% load static %}
+<a class="brand{% if light %} brand-light{% endif %}" href="{% url 'website:home' %}" aria-label="MarkSense home">
+  {% if site.logo %}
+    <img src="{{ site.logo.url }}" alt="{{ site.company_name|default:'MarkSense' }}" class="brand-logo-img">
+  {% elif light %}
+    <img src="{% static 'img/marksense-logo-light.png' %}" alt="MarkSense" class="brand-logo-img brand-logo-img-light">
+  {% else %}
+    <img src="{% static 'img/marksense-logo.png' %}" alt="MarkSense" class="brand-logo-img">
+  {% endif %}
+</a>

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% include "includes/page_hero.html" %}
+
+<!-- Story -->
+<section class="section about-story">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="about-visual">
+          <div class="about-image">
+            {% if about.story_image %}
+              <img src="{{ about.story_image.url }}" alt="{{ about.story_image_alt|default:'The MarkSense team' }}" loading="lazy">
+            {% else %}
+              <img src="{% static 'img/about-team.jpg' %}" alt="The MarkSense team" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="about-stat-card">
+            <span class="about-stat-value">18+</span>
+            <span class="about-stat-label">specialised solutions<br>in the field today</span>
+          </div>
+          <div class="about-quote-card">
+            <i class="bi bi-quote" aria-hidden="true"></i>
+            <p>“The best monitoring system is the one your operators actually trust.”</p>
+            <span>— The MarkSense team</span>
+          </div>
+          <div class="about-dots" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="about-copy">
+          <span class="eyebrow">Our story</span>
+          <h2 class="section-title">{{ about.story_title|default:"Built where physical assets meet intelligent software." }}</h2>
+          <div class="about-body">
+            {% for paragraph in about.story_paragraphs %}
+            <p>{{ paragraph }}</p>
+            {% empty %}
+            <p>MarkSense builds intelligent monitoring and predictive maintenance platforms for critical infrastructure.</p>
+            {% endfor %}
+          </div>
+          <div class="about-signature">
+            <span class="sig-mark"><i class="bi bi-broadcast-pin" aria-hidden="true"></i></span>
+            <div>
+              <strong>Field-first. Evidence-led.</strong>
+              <span>Engineered for high-consequence environments.</span>
+            </div>
+          </div>
+          <a href="{% url 'website:contact' %}" class="btn btn-brand mt-4">Meet the team <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Purpose -->
+<section class="section purpose-section">
+  <div class="container">
+    <div class="purpose-grid">
+      <article class="purpose-card reveal">
+        <span class="purpose-icon"><i class="bi bi-compass" aria-hidden="true"></i></span>
+        <span class="purpose-kicker">Our mission</span>
+        <h2>{{ about.mission|default:"To make every critical asset observable, predictable and protected." }}</h2>
+      </article>
+      <article class="purpose-card purpose-card-dark reveal" style="--delay: 120ms">
+        <span class="purpose-icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
+        <span class="purpose-kicker">Our vision</span>
+        <h2>{{ about.vision|default:"A world where no essential service fails without warning." }}</h2>
+        <div class="purpose-orbit" aria-hidden="true"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section values-section">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <span class="eyebrow">What we stand for</span>
+      <h2 class="section-title">Principles that survive contact with the field.</h2>
+      <p class="section-lead">These are not posters on a wall. They shape how we design systems, tune models and support the people who depend on them.</p>
+    </div>
+    <div class="row g-4">
+      {% for value in values %}
+      <div class="col-md-6 col-xl-3">
+        <article class="value-card reveal" style="--delay: {{ forloop.counter0 }}0ms">
+          <span class="value-card-icon"><i class="bi {{ value.icon }}" aria-hidden="true"></i></span>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.description }}</p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="section stats-section stats-section-soft">
+  <div class="container">
+    {% include "includes/stats.html" %}
+  </div>
+</section>
+
+<!-- Approach -->
+<section class="section approach-section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-5">
+        <div class="approach-intro">
+          <span class="eyebrow">Our approach</span>
+          <h2 class="section-title">{{ about.approach_title|default:"One partner from sensor to decision." }}</h2>
+          <p class="section-lead">{{ about.approach_body|default:"We combine field instrumentation, edge computing, secure connectivity, AI models and human-centred dashboards." }}</p>
+          <div class="approach-note">
+            <i class="bi bi-patch-check" aria-hidden="true"></i>
+            <div>
+              <strong>Designed for the whole lifecycle</strong>
+              <span>Assess, design, deploy, integrate, operate.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="approach-list">
+          {% for step in steps %}
+          <div class="approach-item reveal" style="--delay: {{ forloop.counter0 }}0ms">
+            <span class="approach-number">0{{ forloop.counter }}</span>
+            <span class="approach-icon"><i class="bi {{ step.icon }}" aria-hidden="true"></i></span>
+            <div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team disciplines -->
+<section class="section team-section">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <span class="eyebrow">The team</span>
+        <h2 class="section-title">Disciplines that have to work together.</h2>
+      </div>
+      <p class="section-lead">Sensing is hardware. Insight is software. Trust is operations. Our teams are built around all three.</p>
+    </div>
+    <div class="team-grid">
+      {% for role in team_roles %}
+      <article class="team-card reveal" style="--delay: {{ forloop.counter0 }}0ms">
+        <span class="team-icon"><i class="bi {{ role.icon }}" aria-hidden="true"></i></span>
+        <h3>{{ role.title }}</h3>
+        <p>{{ role.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Milestones -->
+<section class="section milestone-section">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <span class="eyebrow">Our journey</span>
+      <h2 class="section-title">Built one deployment at a time.</h2>
+    </div>
+    <div class="milestone-track">
+      {% for milestone in milestones %}
+      <div class="milestone reveal" style="--delay: {{ forloop.counter0 }}0ms">
+        <span class="milestone-dot" aria-hidden="true"></span>
+        <span class="milestone-year">{{ milestone.year }}</span>
+        <h3>{{ milestone.title }}</h3>
+        <p>{{ milestone.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "includes/cta.html" %}
+{% endblock %}
