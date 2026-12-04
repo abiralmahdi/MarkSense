@@ -201,7 +201,8 @@ img { max-width: 100%; }
 .brand-mark svg { width: 100%; height: 100%; }
 .brand-word { font-family: var(--ms-head); font-weight: 700; font-size: 1.35rem; letter-spacing: -.045em; color: var(--ms-ink); }
 .brand-word span { color: var(--ms-blue); }
-.brand-logo-img { height: 48px; width: auto; display: block; }
+.brand-logo-img { height: 40px; width: auto; display: block; }
+.site-nav .brand-logo-img { height: 48px; }
 .brand-light .brand-word { color: #fff; }
 .brand-light .brand-word span { color: var(--ms-blue-300); }
 
@@ -940,7 +941,7 @@ a:hover .link-arrow i, .link-arrow:hover i { transform: translateX(4px); }
   .topbar-note { display: none; }
   .topbar-inner { justify-content: flex-end; }
   .site-nav { padding: 10px 0; }
-  .brand-logo-img { height: 44px; }
+  .site-nav .brand-logo-img { height: 44px; }
   .site-nav .navbar-collapse {
     background: #fff; border: 1px solid var(--ms-line); border-radius: 16px;
     padding: 14px; margin-top: 12px; box-shadow: var(--ms-shadow);
